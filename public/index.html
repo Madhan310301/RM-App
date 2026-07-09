@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raghavendra Medicals Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Raghavendra Medicals</h1>
+      <p>Demo customer app + admin dashboard in one build</p>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="customerTab">Customer App</button>
+      <button class="tab-btn" data-tab="adminTab">Admin Dashboard</button>
+    </nav>
+
+    <main>
+      <section id="customerTab" class="tab-panel active">
+        <div class="card two-col">
+          <div>
+            <h2>Customer Login (OTP Demo)</h2>
+            <form id="customerLoginForm" class="grid-form">
+              <input name="phone" placeholder="Phone Number" required />
+              <input name="name" placeholder="Name" />
+              <input name="address" placeholder="Delivery Address" />
+              <input name="otp" placeholder="OTP (use 123456)" required />
+              <button type="submit">Login</button>
+            </form>
+            <p id="customerLoginMsg" class="muted"></p>
+          </div>
+
+          <div>
+            <h2>Doctor Status</h2>
+            <div id="doctorStatusCard" class="status"></div>
+            <h2>Promotions</h2>
+            <div id="bannerList" class="banner-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Medicine Search</h2>
+          <div class="row">
+            <input id="searchInput" placeholder="Search medicine or brand" />
+            <button id="searchBtn">Search</button>
+          </div>
+          <div id="medicineList" class="medicine-grid"></div>
+        </div>
+
+        <div class="card two-col">
+          <div>
+            <h2>Cart</h2>
+            <div id="cartList" class="stack"></div>
+            <button id="placeOrderBtn">Place Order</button>
+            <p id="orderMsg" class="muted"></p>
+          </div>
+
+          <div>
+            <h2>Prescription Upload</h2>
+            <form id="rxForm" class="grid-form" enctype="multipart/form-data">
+              <input name="medicineName" placeholder="Medicine Name" />
+              <textarea name="notes" placeholder="Notes"></textarea>
+              <input type="file" name="file" accept="image/*,.pdf" required />
+              <button type="submit">Upload Prescription</button>
+            </form>
+            <p id="rxMsg" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>My Orders</h2>
+          <button id="refreshMyOrders">Refresh</button>
+          <div id="myOrders" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="adminTab" class="tab-panel">
+        <div class="card two-col">
+          <div>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" class="grid-form">
+              <input name="username" placeholder="Username" required />
+              <input name="password" type="password" placeholder="Password" required />
+              <button type="submit">Login</button>
+            </form>
+            <p id="adminLoginMsg" class="muted"></p>
+            <p class="muted">Demo credentials: admin / admin123</p>
+          </div>
+
+          <div>
+            <h2>Doctor Availability Toggle</h2>
+            <div class="row">
+              <input id="doctorName" placeholder="Doctor Name" />
+              <select id="doctorActive">
+                <option value="true">Active</option>
+                <option value="false">Not Active</option>
+              </select>
+              <button id="updateDoctorBtn">Update</button>
+            </div>
+            <p id="doctorUpdateMsg" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Inventory Management</h2>
+          <form id="medicineForm" class="grid-form grid-4">
+            <input name="name" placeholder="Medicine Name" required />
+            <input name="manufacturer" placeholder="Manufacturer" required />
+            <input name="composition" placeholder="Composition" />
+            <input name="category" placeholder="Category" required />
+            <input name="price" type="number" placeholder="MRP" required />
+            <input name="discountPrice" type="number" placeholder="Discount Price" required />
+            <input name="stockQuantity" type="number" placeholder="Stock Qty" required />
+            <select name="requiresPrescription">
+              <option value="false">No Prescription</option>
+              <option value="true">Prescription Required</option>
+            </select>
+            <button type="submit">Add Medicine</button>
+          </form>
+          <div id="inventoryTable" class="stack"></div>
+        </div>
+
+        <div class="card two-col">
+          <div>
+            <h2>Camera-Based Stock Entry (Demo)</h2>
+            <div class="row">
+              <button id="startCameraBtn">Start Camera</button>
+              <button id="stopCameraBtn">Stop Camera</button>
+            </div>
+            <video id="cameraPreview" autoplay playsinline></video>
+            <textarea
+              id="ocrText"
+              placeholder="Paste or type medicine backside text, then click Extract"
+            ></textarea>
+            <button id="extractOcrBtn">Extract Medicine Details</button>
+            <form id="stockForm" class="grid-form">
+              <input name="medicineName" placeholder="Medicine Name" required />
+              <input name="manufacturer" placeholder="Manufacturer" required />
+              <input name="composition" placeholder="Composition" />
+              <input name="category" placeholder="Category" />
+              <input name="price" type="number" placeholder="MRP" required />
+              <input name="discountPrice" type="number" placeholder="Discount Price" required />
+              <input name="stockQuantity" type="number" placeholder="Stock Qty" required />
+              <select name="requiresPrescription">
+                <option value="false">No Prescription</option>
+                <option value="true">Prescription Required</option>
+              </select>
+              <button type="submit">Update Stock</button>
+            </form>
+            <p id="stockMsg" class="muted"></p>
+          </div>
+
+          <div>
+            <h2>Banner Management</h2>
+            <form id="bannerForm" class="grid-form">
+              <input name="title" placeholder="Offer Title" required />
+              <input name="description" placeholder="Description" />
+              <input name="imageUrl" placeholder="Image URL" required />
+              <input name="expiryDate" type="date" />
+              <button type="submit">Add Banner</button>
+            </form>
+            <div id="bannerAdminList" class="stack"></div>
+          </div>
+        </div>
+
+        <div class="card two-col">
+          <div>
+            <h2>Pending Prescriptions</h2>
+            <button id="refreshRxBtn">Refresh</button>
+            <div id="rxAdminList" class="stack"></div>
+          </div>
+
+          <div>
+            <h2>Orders</h2>
+            <button id="refreshOrdersBtn">Refresh</button>
+            <div id="adminOrders" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

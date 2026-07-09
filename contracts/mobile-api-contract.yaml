@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Raghavendra Medicals Mobile API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: API health
+  /api/auth/customer/request-otp:
+    post:
+      summary: Request customer OTP
+  /api/auth/customer/verify-otp:
+    post:
+      summary: Verify customer OTP and return token
+  /api/auth/admin/login:
+    post:
+      summary: Admin login
+  /api/public/medicines:
+    get:
+      summary: Search and list medicines
+  /api/public/banners:
+    get:
+      summary: List promotional banners
+  /api/public/doctor-status:
+    get:
+      summary: Get doctor availability
+  /api/customer/prescriptions:
+    post:
+      summary: Upload customer prescription
+  /api/customer/orders:
+    get:
+      summary: List customer orders
+    post:
+      summary: Create customer order
+  /api/admin/medicines:
+    get:
+      summary: List medicines (admin)
+    post:
+      summary: Add medicine
+  /api/admin/medicines/{id}:
+    put:
+      summary: Update medicine
+    delete:
+      summary: Delete medicine
+  /api/admin/stock/scan:
+    post:
+      summary: Parse OCR text for medicine details
+  /api/admin/stock/update:
+    post:
+      summary: Upsert medicine stock and pricing
+  /api/admin/prescriptions:
+    get:
+      summary: List prescriptions
+  /api/admin/prescriptions/{id}:
+    patch:
+      summary: Approve or reject prescription
+  /api/admin/orders:
+    get:
+      summary: List all orders
+  /api/admin/orders/{id}:
+    patch:
+      summary: Update order status
+  /api/admin/doctor-status:
+    get:
+      summary: Get doctor status (admin)
+    put:
+      summary: Update doctor status
+  /api/admin/banners:
+    get:
+      summary: List banners (admin)
+    post:
+      summary: Add banner
+  /api/admin/banners/{id}:
+    delete:
+      summary: Delete banner
