@@ -1,0 +1,857 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Demo Admin",
+      "phone": "9999999999",
+      "role": "admin",
+      "username": "admin",
+      "password": "admin123"
+    },
+    {
+      "id": "user-1783518369184-68351",
+      "role": "customer",
+      "name": "Madhan Kumar T",
+      "phone": "8148496380",
+      "createdAt": "2026-07-08T13:46:09.184Z"
+    }
+  ],
+  "admins": [
+    {
+      "id": "admin-1",
+      "username": "admin",
+      "phone": "9999999999",
+      "password": "admin123",
+      "name": "Store Admin"
+    }
+  ],
+  "stores": [
+    {
+      "id": "store-1",
+      "name": "Jai Sri Raghavendra Medicals",
+      "branch": "Thirupapuliyur",
+      "address": "Main Road, Thirupapuliyur, Cuddalore – 607002",
+      "phone": "9943007458",
+      "timings": "8:00 AM – 10:00 PM",
+      "mapUrl": "https://maps.app.goo.gl/VKoNZngjxxi27xubA",
+      "pincode": "607002"
+    },
+    {
+      "id": "store-2",
+      "name": "Suba Sri Raghavendra Medicals",
+      "branch": "Manjakuppam",
+      "address": "Near Bus Stand, Manjakuppam, Cuddalore – 607001",
+      "phone": "9677040046",
+      "timings": "8:00 AM – 10:00 PM",
+      "mapUrl": "https://maps.google.com/?q=Manjakuppam+Cuddalore",
+      "pincode": "607001"
+    }
+  ],
+  "medicines": [
+    {
+      "id": "med-1",
+      "name": "Dolo 650",
+      "manufacturer": "Micro Labs",
+      "composition": "Paracetamol 650mg",
+      "category": "Cold & Fever",
+      "price": 35,
+      "discountPrice": 28,
+      "requiresPrescription": false,
+      "stockQuantity": 120,
+      "branch": "Thirupapuliyur",
+      "supplier": "MedPlus Distributors",
+      "storageLocation": "Rack A1",
+      "imageUrl": "/uploads/medicines/dolo_650.png"
+    },
+    {
+      "id": "med-2",
+      "name": "Azithromycin 500",
+      "manufacturer": "Cipla",
+      "composition": "Azithromycin 500mg",
+      "category": "Antibiotic",
+      "price": 120,
+      "discountPrice": 99,
+      "requiresPrescription": true,
+      "stockQuantity": 36,
+      "branch": "Thirupapuliyur",
+      "supplier": "Apollo Distributors",
+      "storageLocation": "Rack B3",
+      "imageUrl": "/uploads/medicines/azithromycin_500.png"
+    },
+    {
+      "id": "med-3",
+      "name": "Crocin Advance",
+      "manufacturer": "GSK",
+      "composition": "Paracetamol 500mg",
+      "category": "Cold & Fever",
+      "price": 30,
+      "discountPrice": 24,
+      "requiresPrescription": false,
+      "stockQuantity": 200,
+      "branch": "Thirupapuliyur",
+      "supplier": "MedPlus Distributors",
+      "storageLocation": "Rack A1",
+      "imageUrl": "/uploads/medicines/crocin_advance.png"
+    },
+    {
+      "id": "med-4",
+      "name": "Pan D",
+      "manufacturer": "Alkem",
+      "composition": "Pantoprazole 40mg + Domperidone 30mg",
+      "category": "Digestive Care",
+      "price": 145,
+      "discountPrice": 118,
+      "requiresPrescription": true,
+      "stockQuantity": 80,
+      "branch": "Thirupapuliyur",
+      "supplier": "Alkem Pharma",
+      "storageLocation": "Rack C2",
+      "imageUrl": "/uploads/medicines/pan_d.png"
+    },
+    {
+      "id": "med-5",
+      "name": "Shelcal 500",
+      "manufacturer": "Torrent Pharma",
+      "composition": "Calcium 500mg + Vitamin D3",
+      "category": "Vitamins & Supplements",
+      "price": 165,
+      "discountPrice": 140,
+      "requiresPrescription": false,
+      "stockQuantity": 60,
+      "branch": "Thirupapuliyur",
+      "supplier": "Torrent Distributors",
+      "storageLocation": "Rack D1",
+      "imageUrl": "/uploads/medicines/shelcal_500.png"
+    },
+    {
+      "id": "med-6",
+      "name": "Volini Spray",
+      "manufacturer": "Sun Pharma",
+      "composition": "Diclofenac Diethylamine",
+      "category": "Pain Relief",
+      "price": 220,
+      "discountPrice": 195,
+      "requiresPrescription": false,
+      "stockQuantity": 45,
+      "branch": "Thirupapuliyur",
+      "supplier": "Sun Pharma Distributors",
+      "storageLocation": "Rack E1",
+      "imageUrl": "/uploads/medicines/volini_spray.png"
+    },
+    {
+      "id": "med-7",
+      "name": "Metformin 500",
+      "manufacturer": "USV",
+      "composition": "Metformin Hydrochloride 500mg",
+      "category": "Diabetes Care",
+      "price": 45,
+      "discountPrice": 36,
+      "requiresPrescription": true,
+      "stockQuantity": 150,
+      "branch": "Thirupapuliyur",
+      "supplier": "USV Pharma",
+      "storageLocation": "Rack B1",
+      "imageUrl": "/uploads/medicines/metformin_500.png"
+    },
+    {
+      "id": "med-8",
+      "name": "Allegra 120",
+      "manufacturer": "Sanofi",
+      "composition": "Fexofenadine 120mg",
+      "category": "Allergy",
+      "price": 175,
+      "discountPrice": 149,
+      "requiresPrescription": false,
+      "stockQuantity": 55,
+      "branch": "Thirupapuliyur",
+      "supplier": "Sanofi India",
+      "storageLocation": "Rack A3",
+      "imageUrl": "/uploads/medicines/allegra_120.png"
+    },
+    {
+      "id": "med-9",
+      "name": "Betadine Solution",
+      "manufacturer": "Win Medicare",
+      "composition": "Povidone Iodine 5%",
+      "category": "Skin Care",
+      "price": 85,
+      "discountPrice": 72,
+      "requiresPrescription": false,
+      "stockQuantity": 90,
+      "branch": "Thirupapuliyur",
+      "supplier": "Win Medicare",
+      "storageLocation": "Rack E2",
+      "imageUrl": "/uploads/medicines/betadine_solution.png"
+    },
+    {
+      "id": "med-10",
+      "name": "ORS Electral",
+      "manufacturer": "FDC",
+      "composition": "Sodium Chloride, Potassium Chloride, Glucose",
+      "category": "Digestive Care",
+      "price": 22,
+      "discountPrice": 18,
+      "requiresPrescription": false,
+      "stockQuantity": 300,
+      "branch": "Thirupapuliyur",
+      "supplier": "FDC Ltd",
+      "storageLocation": "Rack C1",
+      "imageUrl": "/uploads/medicines/ors_electral.jpg"
+    },
+    {
+      "id": "med-11",
+      "name": "Combiflam",
+      "manufacturer": "Sanofi",
+      "composition": "Ibuprofen 400mg + Paracetamol 325mg",
+      "category": "Pain Relief",
+      "price": 42,
+      "discountPrice": 35,
+      "requiresPrescription": false,
+      "stockQuantity": 180,
+      "branch": "Manjakuppam",
+      "supplier": "Sanofi India",
+      "storageLocation": "Rack A1",
+      "imageUrl": "/uploads/medicines/combiflam.png"
+    },
+    {
+      "id": "med-12",
+      "name": "Amoxicillin 500",
+      "manufacturer": "Cipla",
+      "composition": "Amoxicillin 500mg",
+      "category": "Antibiotic",
+      "price": 95,
+      "discountPrice": 78,
+      "requiresPrescription": true,
+      "stockQuantity": 65,
+      "branch": "Manjakuppam",
+      "supplier": "Cipla Distributors",
+      "storageLocation": "Rack B2",
+      "imageUrl": "/uploads/medicines/amoxicillin_500.jpg"
+    },
+    {
+      "id": "med-13",
+      "name": "Cetirizine 10mg",
+      "manufacturer": "Dr. Reddy's",
+      "composition": "Cetirizine Hydrochloride 10mg",
+      "category": "Allergy",
+      "price": 25,
+      "discountPrice": 18,
+      "requiresPrescription": false,
+      "stockQuantity": 220,
+      "branch": "Manjakuppam",
+      "supplier": "Dr. Reddy's",
+      "storageLocation": "Rack A2",
+      "imageUrl": "/uploads/medicines/cetirizine_10mg.jpg"
+    },
+    {
+      "id": "med-14",
+      "name": "Glycomet GP 1",
+      "manufacturer": "USV",
+      "composition": "Metformin 500mg + Glimepiride 1mg",
+      "category": "Diabetes Care",
+      "price": 130,
+      "discountPrice": 110,
+      "requiresPrescription": true,
+      "stockQuantity": 70,
+      "branch": "Manjakuppam",
+      "supplier": "USV Pharma",
+      "storageLocation": "Rack B1",
+      "imageUrl": "/uploads/medicines/glycomet_gp_1.jpg"
+    },
+    {
+      "id": "med-15",
+      "name": "Becosules Capsule",
+      "manufacturer": "Pfizer",
+      "composition": "B-Complex with Vitamin C",
+      "category": "Vitamins & Supplements",
+      "price": 32,
+      "discountPrice": 27,
+      "requiresPrescription": false,
+      "stockQuantity": 250,
+      "branch": "Manjakuppam",
+      "supplier": "Pfizer India",
+      "storageLocation": "Rack D1",
+      "imageUrl": "/uploads/medicines/becosules_capsule.jpg"
+    },
+    {
+      "id": "med-16",
+      "name": "Moov Cream",
+      "manufacturer": "Reckitt",
+      "composition": "Diclofenac Diethylamine + Methyl Salicylate",
+      "category": "Pain Relief",
+      "price": 120,
+      "discountPrice": 105,
+      "requiresPrescription": false,
+      "stockQuantity": 85,
+      "branch": "Manjakuppam",
+      "supplier": "Reckitt India",
+      "storageLocation": "Rack E1",
+      "imageUrl": "/uploads/medicines/moov_cream.jpg"
+    },
+    {
+      "id": "med-17",
+      "name": "Pantocid 40",
+      "manufacturer": "Sun Pharma",
+      "composition": "Pantoprazole 40mg",
+      "category": "Digestive Care",
+      "price": 110,
+      "discountPrice": 89,
+      "requiresPrescription": true,
+      "stockQuantity": 95,
+      "branch": "Manjakuppam",
+      "supplier": "Sun Pharma Distributors",
+      "storageLocation": "Rack C1",
+      "imageUrl": "/uploads/medicines/pantocid_40.jpg"
+    },
+    {
+      "id": "med-18",
+      "name": "Limcee Tab",
+      "manufacturer": "Abbott",
+      "composition": "Vitamin C 500mg",
+      "category": "Vitamins & Supplements",
+      "price": 18,
+      "discountPrice": 15,
+      "requiresPrescription": false,
+      "stockQuantity": 350,
+      "branch": "Thirupapuliyur",
+      "supplier": "Abbott India",
+      "storageLocation": "Rack D2",
+      "imageUrl": "/uploads/medicines/limcee_tab.png"
+    },
+    {
+      "id": "med-19",
+      "name": "Sinarest",
+      "manufacturer": "Centaur Pharma",
+      "composition": "Paracetamol + Phenylephrine + CPM + Caffeine",
+      "category": "Cold & Fever",
+      "price": 38,
+      "discountPrice": 32,
+      "requiresPrescription": false,
+      "stockQuantity": 110,
+      "branch": "Thirupapuliyur",
+      "supplier": "Centaur Pharma",
+      "storageLocation": "Rack A2",
+      "imageUrl": "/uploads/medicines/sinarest.jpg"
+    },
+    {
+      "id": "med-20",
+      "name": "Zincovit Tab",
+      "manufacturer": "Apex Lab",
+      "composition": "Multivitamin + Multimineral + Zinc",
+      "category": "Vitamins & Supplements",
+      "price": 115,
+      "discountPrice": 95,
+      "requiresPrescription": false,
+      "stockQuantity": 78,
+      "branch": "Manjakuppam",
+      "supplier": "Apex Lab",
+      "storageLocation": "Rack D2",
+      "imageUrl": "/uploads/medicines/zincovit_tab.jpg"
+    },
+    {
+      "id": "med-21",
+      "name": "Augmentin 625",
+      "manufacturer": "GSK",
+      "composition": "Amoxicillin 500mg + Clavulanic Acid 125mg",
+      "category": "Antibiotic",
+      "price": 240,
+      "discountPrice": 205,
+      "requiresPrescription": true,
+      "stockQuantity": 40,
+      "branch": "Thirupapuliyur",
+      "supplier": "GSK Pharma",
+      "storageLocation": "Rack B2",
+      "imageUrl": "/uploads/medicines/augmentin_625.jpg"
+    },
+    {
+      "id": "med-22",
+      "name": "Vicks VapoRub",
+      "manufacturer": "P&G Health",
+      "composition": "Menthol + Camphor + Eucalyptus Oil",
+      "category": "Cold & Fever",
+      "price": 75,
+      "discountPrice": 68,
+      "requiresPrescription": false,
+      "stockQuantity": 130,
+      "branch": "Thirupapuliyur",
+      "supplier": "P&G Distributors",
+      "storageLocation": "Rack A4",
+      "imageUrl": "/uploads/medicines/vicks_vaporub.jpg"
+    },
+    {
+      "id": "med-23",
+      "name": "Himalaya Liv.52",
+      "manufacturer": "Himalaya",
+      "composition": "Caper Bush + Chicory",
+      "category": "Digestive Care",
+      "price": 130,
+      "discountPrice": 115,
+      "requiresPrescription": false,
+      "stockQuantity": 65,
+      "branch": "Manjakuppam",
+      "supplier": "Himalaya Drug Co",
+      "storageLocation": "Rack C2",
+      "imageUrl": "/uploads/medicines/himalaya_liv_52.jpg"
+    },
+    {
+      "id": "med-24",
+      "name": "Dermiford Cream",
+      "manufacturer": "Mankind",
+      "composition": "Clobetasol + Neomycin + Miconazole",
+      "category": "Skin Care",
+      "price": 95,
+      "discountPrice": 82,
+      "requiresPrescription": true,
+      "stockQuantity": 50,
+      "branch": "Thirupapuliyur",
+      "supplier": "Mankind Pharma",
+      "storageLocation": "Rack E3",
+      "imageUrl": "/uploads/medicines/dermiford_cream.jpg"
+    },
+    {
+      "id": "med-25",
+      "name": "Rantac 150",
+      "manufacturer": "J.B. Chemicals",
+      "composition": "Ranitidine 150mg",
+      "category": "Digestive Care",
+      "price": 30,
+      "discountPrice": 25,
+      "requiresPrescription": false,
+      "stockQuantity": 170,
+      "branch": "Manjakuppam",
+      "supplier": "J.B. Chemicals",
+      "storageLocation": "Rack C3",
+      "imageUrl": "/uploads/medicines/rantac_150.jpg"
+    },
+    {
+      "id": "med-26",
+      "name": "Insulin Glargine",
+      "manufacturer": "Sanofi",
+      "composition": "Insulin Glargine 100IU/ml",
+      "category": "Diabetes Care",
+      "price": 850,
+      "discountPrice": 780,
+      "requiresPrescription": true,
+      "stockQuantity": 15,
+      "branch": "Thirupapuliyur",
+      "supplier": "Sanofi India",
+      "storageLocation": "Fridge R1",
+      "imageUrl": "/uploads/medicines/insulin_glargine.jpg"
+    },
+    {
+      "id": "med-27",
+      "name": "Telmisartan 40",
+      "manufacturer": "Glenmark",
+      "composition": "Telmisartan 40mg",
+      "category": "Heart & BP",
+      "price": 85,
+      "discountPrice": 70,
+      "requiresPrescription": true,
+      "stockQuantity": 90,
+      "branch": "Thirupapuliyur",
+      "supplier": "Glenmark Pharma",
+      "storageLocation": "Rack B4",
+      "imageUrl": "/uploads/medicines/telmisartan_40.jpg"
+    },
+    {
+      "id": "med-28",
+      "name": "Amlodipine 5mg",
+      "manufacturer": "Cipla",
+      "composition": "Amlodipine Besylate 5mg",
+      "category": "Heart & BP",
+      "price": 40,
+      "discountPrice": 32,
+      "requiresPrescription": true,
+      "stockQuantity": 110,
+      "branch": "Manjakuppam",
+      "supplier": "Cipla Distributors",
+      "storageLocation": "Rack B3",
+      "imageUrl": "/uploads/medicines/amlodipine_5mg.jpg"
+    },
+    {
+      "id": "med-29",
+      "name": "Dabur Chyawanprash",
+      "manufacturer": "Dabur",
+      "composition": "Amla + Ayurvedic Herbs",
+      "category": "Ayurvedic",
+      "price": 325,
+      "discountPrice": 285,
+      "requiresPrescription": false,
+      "stockQuantity": 35,
+      "branch": "Thirupapuliyur",
+      "supplier": "Dabur India",
+      "storageLocation": "Rack F1",
+      "imageUrl": "/uploads/medicines/dabur_chyawanprash.jpg"
+    },
+    {
+      "id": "med-30",
+      "name": "Burnol Cream",
+      "manufacturer": "Dr. Morepen",
+      "composition": "Aminacrine HCl + Cetrimide",
+      "category": "Skin Care",
+      "price": 55,
+      "discountPrice": 48,
+      "requiresPrescription": false,
+      "stockQuantity": 75,
+      "branch": "Manjakuppam",
+      "supplier": "Morepen Labs",
+      "storageLocation": "Rack E2",
+      "imageUrl": "/uploads/medicines/burnol_cream.jpg"
+    },
+    {
+      "id": "med-31",
+      "name": "Disprin Tab",
+      "manufacturer": "Reckitt",
+      "composition": "Aspirin 350mg",
+      "category": "Pain Relief",
+      "price": 20,
+      "discountPrice": 16,
+      "requiresPrescription": false,
+      "stockQuantity": 200,
+      "branch": "Thirupapuliyur",
+      "supplier": "Reckitt India",
+      "storageLocation": "Rack A5",
+      "imageUrl": "/uploads/medicines/disprin_tab.jpg"
+    },
+    {
+      "id": "med-32",
+      "name": "Asthalin Inhaler",
+      "manufacturer": "Cipla",
+      "composition": "Salbutamol 100mcg",
+      "category": "Respiratory",
+      "price": 130,
+      "discountPrice": 112,
+      "requiresPrescription": true,
+      "stockQuantity": 25,
+      "branch": "Thirupapuliyur",
+      "supplier": "Cipla Distributors",
+      "storageLocation": "Rack F2",
+      "imageUrl": "/uploads/medicines/asthalin_inhaler.jpg"
+    }
+  ],
+  "inventory": [],
+  "orders": [
+    {
+      "id": "order-1783518409531-61664",
+      "userId": "user-1783518369184-68351",
+      "user_id": "user-1783518369184-68351",
+      "prescriptionId": "rx-1783518409516-15786",
+      "orderItems": [
+        {
+          "medicineId": "med-28",
+          "medicineName": "Amlodipine 5mg",
+          "quantity": 1,
+          "unitPrice": 32,
+          "requiresPrescription": true
+        },
+        {
+          "medicineId": "med-8",
+          "medicineName": "Allegra 120",
+          "quantity": 1,
+          "unitPrice": 149,
+          "requiresPrescription": false
+        }
+      ],
+      "items": [
+        {
+          "medicineId": "med-28",
+          "medicineName": "Amlodipine 5mg",
+          "quantity": 1,
+          "unitPrice": 32,
+          "requiresPrescription": true
+        },
+        {
+          "medicineId": "med-8",
+          "medicineName": "Allegra 120",
+          "quantity": 1,
+          "unitPrice": 149,
+          "requiresPrescription": false
+        }
+      ],
+      "orderStatus": "rejected",
+      "paymentMethod": "COD",
+      "paymentStatus": "pending",
+      "deliveryAddress": "hbcjas  chjssbjksa cn ahj sx js xhj sxkjnjknscn aJKSC JAs cjkbacn mn",
+      "deliveryArea": "Thirupapuliyur",
+      "totalPrice": 181,
+      "createdAt": "2026-07-08T13:46:49.531Z",
+      "status": "rejected",
+      "updatedAt": "2026-07-08T13:53:14.420Z",
+      "updatedBy": "admin-1"
+    },
+    {
+      "id": "order-1783518762430-8271",
+      "userId": "user-1783518369184-68351",
+      "user_id": "user-1783518369184-68351",
+      "prescriptionId": null,
+      "orderItems": [
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 2,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        }
+      ],
+      "items": [
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 2,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        }
+      ],
+      "orderStatus": "preparing",
+      "paymentMethod": "COD",
+      "paymentStatus": "pending",
+      "deliveryAddress": "hbcjas  chjssbjksa cn ahj sx js xhj sxkjnjknscn aJKSC JAs cjkbacn mn",
+      "deliveryArea": "Thirupapuliyur",
+      "totalPrice": 198,
+      "createdAt": "2026-07-08T13:52:42.430Z",
+      "status": "preparing",
+      "updatedAt": "2026-07-08T13:56:03.745Z",
+      "updatedBy": "admin-1"
+    },
+    {
+      "id": "order-1783518931290-47379",
+      "userId": "user-1783518369184-68351",
+      "user_id": "user-1783518369184-68351",
+      "prescriptionId": "rx-1783518931264-15873",
+      "orderItems": [
+        {
+          "medicineId": "med-1",
+          "medicineName": "Dolo 650",
+          "quantity": 1,
+          "unitPrice": 28,
+          "requiresPrescription": false
+        },
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 1,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        },
+        {
+          "medicineId": "med-4",
+          "medicineName": "Pan D",
+          "quantity": 1,
+          "unitPrice": 118,
+          "requiresPrescription": true
+        }
+      ],
+      "items": [
+        {
+          "medicineId": "med-1",
+          "medicineName": "Dolo 650",
+          "quantity": 1,
+          "unitPrice": 28,
+          "requiresPrescription": false
+        },
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 1,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        },
+        {
+          "medicineId": "med-4",
+          "medicineName": "Pan D",
+          "quantity": 1,
+          "unitPrice": 118,
+          "requiresPrescription": true
+        }
+      ],
+      "orderStatus": "delivered",
+      "paymentMethod": "COD",
+      "paymentStatus": "pending",
+      "deliveryAddress": "hbcjas  chjssbjksa cn ahj sx js xhj sxkjnjknscn aJKSC JAs cjkbacn mn",
+      "deliveryArea": "Thirupapuliyur",
+      "totalPrice": 245,
+      "createdAt": "2026-07-08T13:55:31.290Z",
+      "status": "delivered",
+      "updatedAt": "2026-07-08T13:55:59.032Z",
+      "updatedBy": "admin-1"
+    },
+    {
+      "id": "order-1783519736219-38169",
+      "userId": "user-1783518369184-68351",
+      "user_id": "user-1783518369184-68351",
+      "prescriptionId": null,
+      "orderItems": [
+        {
+          "medicineId": "med-1",
+          "medicineName": "Dolo 650",
+          "quantity": 1,
+          "unitPrice": 28,
+          "requiresPrescription": false
+        },
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 1,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        }
+      ],
+      "items": [
+        {
+          "medicineId": "med-1",
+          "medicineName": "Dolo 650",
+          "quantity": 1,
+          "unitPrice": 28,
+          "requiresPrescription": false
+        },
+        {
+          "medicineId": "med-2",
+          "medicineName": "Azithromycin 500",
+          "quantity": 1,
+          "unitPrice": 99,
+          "requiresPrescription": true
+        }
+      ],
+      "orderStatus": "pending_verification",
+      "paymentMethod": "COD",
+      "paymentStatus": "pending",
+      "deliveryAddress": "hbcjas  chjssbjksa cn ahj sx js xhj sxkjnjknscn aJKSC JAs cjkbacn mn",
+      "deliveryArea": "Thirupapuliyur",
+      "totalPrice": 127,
+      "createdAt": "2026-07-08T14:08:56.219Z"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "rx-1783518409516-15786",
+      "user_id": "user-1783518369184-68351",
+      "file_url": "/uploads/1783518409512-WhatsApp-Image-2026-07-06-at-12.44.36-PM.jpeg",
+      "image_url": "/uploads/1783518409512-WhatsApp-Image-2026-07-06-at-12.44.36-PM.jpeg",
+      "medicineName": "",
+      "notes": "",
+      "status": "rejected",
+      "verified_by": "admin-1",
+      "created_at": "2026-07-08T13:46:49.516Z",
+      "verified_at": "2026-07-08T13:52:57.164Z"
+    },
+    {
+      "id": "rx-1783518931264-15873",
+      "user_id": "user-1783518369184-68351",
+      "file_url": "/uploads/1783518931257-WhatsApp-Image-2026-07-06-at-12.44.35-PM-(1).jpeg",
+      "image_url": "/uploads/1783518931257-WhatsApp-Image-2026-07-06-at-12.44.35-PM-(1).jpeg",
+      "medicineName": "",
+      "notes": "",
+      "status": "pending",
+      "verified_by": null,
+      "created_at": "2026-07-08T13:55:31.265Z"
+    },
+    {
+      "id": "rx-1783519773655-21919",
+      "user_id": "user-1783518369184-68351",
+      "file_url": "/uploads/1783519773650-WhatsApp-Image-2026-07-06-at-12.44.36-PM.jpeg",
+      "image_url": "/uploads/1783519773650-WhatsApp-Image-2026-07-06-at-12.44.36-PM.jpeg",
+      "medicineName": "",
+      "notes": "",
+      "status": "pending",
+      "verified_by": null,
+      "created_at": "2026-07-08T14:09:33.655Z"
+    }
+  ],
+  "doctorStatus": {
+    "doctorName": "Dr.Venkatesh Kumar,M.B.B.S., MD",
+    "specialty": "General Practitioner",
+    "timings": "07:00 AM - 10:00 AM",
+    "active": false,
+    "status": "inactive",
+    "updatedAt": "2026-03-24T18:13:12.283Z",
+    "updatedBy": "admin-1"
+  },
+  "banners": [
+    {
+      "id": "banner-1",
+      "title": "Flat 20% OFF on Vitamins & Supplements",
+      "description": "Stock up on health essentials this month!",
+      "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800",
+      "expiryDate": "2026-04-30"
+    },
+    {
+      "id": "banner-2",
+      "title": "FREE Blood Sugar Test – Visit Our Store!",
+      "description": "Get a free blood sugar check with every visit. Walk in today!",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800",
+      "expiryDate": "2026-06-30"
+    },
+    {
+      "id": "banner-3",
+      "title": "Same Day Delivery in Cuddalore",
+      "description": "Order medicines online and get them delivered in 2-3 hours!",
+      "imageUrl": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?w=800",
+      "expiryDate": "2026-12-31"
+    }
+  ],
+  "healthServices": [
+    {
+      "id": "hs-1",
+      "title": "Free Blood Sugar Test",
+      "description": "Walk in for a complimentary blood glucose test. Available at both branches.",
+      "price": "FREE",
+      "icon": "🩸",
+      "active": true,
+      "availableAt": "Both Branches",
+      "expiryDate": "2026-12-31"
+    },
+    {
+      "id": "hs-2",
+      "title": "Free Blood Pressure Check",
+      "description": "Get your BP checked for free at any Raghavendra Medicals branch.",
+      "price": "FREE",
+      "icon": "❤️",
+      "active": true,
+      "availableAt": "Both Branches",
+      "expiryDate": "2026-12-31"
+    },
+    {
+      "id": "hs-3",
+      "title": "Doctor Consultation",
+      "description": "Consult with our in-house doctor. Available during doctor visiting hours.",
+      "price": "₹250",
+      "icon": "👨‍⚕️",
+      "active": true,
+      "availableAt": "Thirupapuliyur Branch",
+      "expiryDate": null
+    }
+  ],
+  "inventoryLogs": [],
+  "otpRequests": [
+    {
+      "id": "otp-1774887329252-86672",
+      "phone": "6380381118",
+      "otp": "123456",
+      "createdAt": "2026-03-30T16:15:29.252Z"
+    },
+    {
+      "id": "otp-1779357140698-75576",
+      "phone": "8148496380",
+      "otp": "123456",
+      "createdAt": "2026-05-21T09:52:20.698Z"
+    },
+    {
+      "id": "otp-1783511601543-4283",
+      "phone": "8148496380",
+      "otp": "123456",
+      "createdAt": "2026-07-08T11:53:21.543Z"
+    },
+    {
+      "id": "otp-1783511602423-20864",
+      "phone": "8148496380",
+      "otp": "123456",
+      "createdAt": "2026-07-08T11:53:22.423Z"
+    },
+    {
+      "id": "otp-1783518369184-64383",
+      "phone": "8148496380",
+      "otp": "123456",
+      "createdAt": "2026-07-08T13:46:09.184Z"
+    }
+  ]
+}

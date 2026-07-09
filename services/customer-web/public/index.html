@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raghavendra Medicals – Your Trusted Pharmacy in Cuddalore</title>
+  <meta name="description" content="Order medicines online from Raghavendra Medicals, Cuddalore. Fast delivery, prescription upload, free health services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- ═══ TOP HEADER ═══ -->
+  <header id="topHeader">
+    <div class="header-logo" data-nav="home">
+      <div class="logo-icon">💊</div>
+      <div>
+        <h1>Raghavendra</h1>
+        <p>Medicals • Cuddalore</p>
+      </div>
+    </div>
+    
+    <nav class="desktop-nav">
+      <button class="desktop-nav-link active" data-nav="home">Home</button>
+      <button class="desktop-nav-link" data-nav="search">Pharmacy</button>
+      <button class="desktop-nav-link" data-nav="prescription">℞ Prescriptions</button>
+    </nav>
+
+    <div class="header-search">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" placeholder="Search medicines, health services..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="headerCartBtn" aria-label="Cart">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn" id="headerAccountBtn" aria-label="Account">👤</button>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main id="mainContent">
+    <!-- ── HOME PAGE ── -->
+    <div id="page-home" class="page active">
+      <!-- Banner Carousel -->
+      <section class="banner-carousel" id="bannerCarousel">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </section>
+
+      <!-- Bento Grid Features -->
+      <section class="container">
+        <div class="bento-grid">
+          <!-- Featured: Health Services -->
+          <div class="bento-item large" id="bentoServices">
+            <div class="bento-top">
+              <span class="bento-label">Premium Care</span>
+              <h2 class="bento-title">Expert Health Services</h2>
+              <p class="bento-desc">In-store professional diagnostics and support.</p>
+            </div>
+            <div id="healthServicesGrid" class="bento-content-mini">
+              <!-- Dynamically populated -->
+            </div>
+            <span class="bento-icon">❤️</span>
+          </div>
+
+          <!-- Doctor Status -->
+          <div class="bento-item wide" id="doctorBento">
+            <div>
+              <span class="bento-label">Live Status</span>
+              <h2 class="bento-title" id="doctorBentoTitle">Doctor Availability</h2>
+              <div id="doctorCard">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+            <span class="bento-icon">👨‍⚕️</span>
+          </div>
+
+          <!-- Express Delivery -->
+          <div class="bento-item" style="background: var(--accent); color: white;">
+            <div>
+              <span class="bento-label" style="color: rgba(255,255,255,0.7);">Logistics</span>
+              <h2 class="bento-title">Express Delivery</h2>
+              <p class="bento-desc" style="color: rgba(255,255,255,0.8);">Within 60 mins in Cuddalore City.</p>
+            </div>
+            <span class="bento-icon">⚡</span>
+          </div>
+
+          <!-- Prescriptions -->
+          <div class="bento-item" data-nav="prescription" style="cursor:pointer;">
+            <div>
+              <span class="bento-label">Order ℞</span>
+              <h2 class="bento-title">Upload Rx</h2>
+              <p class="bento-desc">Quick verification by pharmacists.</p>
+            </div>
+            <span class="bento-icon">📄</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Scroll - Refined -->
+      <section class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Find what you need across our specialized departments.</p>
+        </div>
+        <div class="category-scroll" id="categoryScroll"></div>
+      </section>
+
+      <!-- Popular Medicines - Refined -->
+      <section class="container" style="margin-top: 40px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Popular Medicines</h2>
+            <p class="section-subtitle">Top selling everyday essentials.</p>
+          </div>
+          <button class="btn-premium accent" data-nav="search">View All Pharmacy</button>
+        </div>
+        <div class="medicine-scroll" id="featuredMedicines"></div>
+      </section>
+
+      <!-- Store Locations -->
+      <section class="container" style="margin-top: 60px;">
+        <div class="section-header">
+          <h2 class="section-title">Our Physical Stores</h2>
+          <p class="section-subtitle">Visit us at any of our branches for personalized care.</p>
+        </div>
+        <div class="stores-grid" id="storesGrid"></div>
+      </section>
+    </div>
+
+    <!-- ── SEARCH / BROWSE PAGE ── -->
+    <div id="page-search" class="page">
+      <div class="page-title-bar">
+        <h2>All Medicines</h2>
+        <div class="filter-row">
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+          </select>
+          <select id="branchFilter">
+            <option value="">All Branches</option>
+            <option value="Thirupapuliyur">Thirupapuliyur</option>
+            <option value="Manjakuppam">Manjakuppam</option>
+          </select>
+          <select id="sortFilter">
+            <option value="name">Name A-Z</option>
+            <option value="price-low">Price: Low → High</option>
+            <option value="price-high">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="medicine-grid" id="searchResults"></div>
+      <div class="empty-state" id="searchEmpty" style="display:none;">
+        <span class="empty-icon">🔍</span>
+        <p>No medicines found. Try a different search.</p>
+      </div>
+    </div>
+
+    <!-- ── CART PAGE ── -->
+    <div id="page-cart" class="page">
+      <div class="page-title-bar"><h2>Your Cart</h2></div>
+      <div id="cartItems" class="cart-list"></div>
+      <div class="empty-state" id="cartEmpty" style="display:none;">
+        <span class="empty-icon">🛒</span>
+        <p>Your cart is empty</p>
+        <button class="btn btn-primary" data-nav="search">Browse Medicines</button>
+      </div>
+      <div id="cartSummary" class="cart-summary" style="display:none;">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="summary-row"><span>Delivery</span><span class="free-tag" id="cartDeliveryBadge">FREE</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+        <div class="delivery-section">
+          <h3>Delivery Address</h3>
+          <textarea id="deliveryAddress" placeholder="Enter your delivery address..." rows="2"></textarea>
+          <div class="delivery-area-row">
+            <label for="deliveryArea">Delivery Area</label>
+            <select id="deliveryArea" name="deliveryArea" class="form-input">
+              <optgroup label="Cuddalore City (Free Delivery)">
+                <option value="Thirupapuliyur">Thirupapuliyur</option>
+                <option value="Manjakuppam">Manjakuppam</option>
+                <option value="Semmandalam">Semmandalam</option>
+                <option value="Pudupalayam">Pudupalayam</option>
+                <option value="Vandipalayam">Vandipalayam</option>
+                <option value="Chavadi">Chavadi</option>
+              </optgroup>
+              <optgroup label="Outside Cuddalore">
+                <option value="Other">Other Area</option>
+              </optgroup>
+            </select>
+          </div>
+          <h3>Payment Method</h3>
+          <div class="payment-row">
+            <label class="radio-label"><input type="radio" name="paymentMethod" value="COD" checked /> 💵 Cash on Delivery</label>
+            <label class="radio-label"><input type="radio" name="paymentMethod" value="UPI" /> 📱 UPI Payment</label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="placeOrderBtn">Place Order</button>
+        <div id="cartRxNotice" class="rx-notice" style="display:none;">
+          <div class="rx-notice-icon">📋</div>
+          <div class="rx-notice-text">
+            <strong>Prescription Required</strong>
+            <p>Your cart contains prescription medicines. Please upload a valid prescription before checkout.</p>
+            <button class="btn btn-outline" data-nav="prescription">Upload Prescription →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRESCRIPTION PAGE ── -->
+    <div id="page-prescription" class="page">
+      <div class="page-title-bar"><h2>Upload Prescription</h2></div>
+      <div class="rx-upload-card">
+        <div class="rx-illustration">📋</div>
+        <p class="rx-subtitle">Upload your prescription for medicines that require one. We'll verify and process your order.</p>
+        <div class="rx-info-note">
+          <span>ℹ️</span> Only required for medicines marked with <strong>℞ Rx Required</strong>. Non-prescription medicines can be ordered directly.
+        </div>
+        <form id="rxForm" enctype="multipart/form-data">
+          <input type="text" name="medicineName" placeholder="Medicine name (optional)" />
+          <textarea name="notes" placeholder="Additional notes for the pharmacist..." rows="3"></textarea>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
+            <label class="file-upload-area" style="margin-bottom:0; padding:16px;">
+              <span class="upload-icon" style="font-size:1.5rem;">📁</span>
+              <p style="font-size:0.8rem;">Upload File</p>
+              <input type="file" name="file" accept="image/*,.pdf" id="rxFileInput" />
+            </label>
+            <div class="file-upload-area" style="margin-bottom:0; padding:16px; cursor:pointer;" id="rxCameraBtn">
+              <span class="upload-icon" style="font-size:1.5rem;">📸</span>
+              <p style="font-size:0.8rem;">Take Photo</p>
+            </div>
+          </div>
+          
+          <!-- Custom Camera UI -->
+          <div id="rxCameraContainer" style="display:none; flex-direction:column; gap:10px; margin-bottom:16px; background:#1e293b; padding:10px; border-radius:8px;">
+            <div style="position:relative; width:100%; border-radius:6px; overflow:hidden; background:#000;">
+              <video id="rxVideo" autoplay playsinline style="width:100%; max-height:300px; object-fit:cover; display:block; transform: scaleX(-1);"></video>
+              <img id="rxCapturedImage" style="display:none; width:100%; max-height:300px; object-fit:contain; background:#000;" />
+              <canvas id="rxCanvas" style="display:none;"></canvas>
+            </div>
+            
+            <div id="rxCameraControlsLive" style="display:flex; justify-content:center; gap:10px;">
+              <button type="button" class="btn btn-primary" id="rxBtnCapture" style="flex:1;">📸 Capture Photo</button>
+              <button type="button" class="btn btn-outline" id="rxBtnCancelCamera" style="background:white; color:#333;">Cancel</button>
+            </div>
+
+            <div id="rxCameraControlsReview" style="display:none; justify-content:center; gap:10px;">
+              <button type="button" class="btn" id="rxBtnRecapture" style="flex:1; background:#0ea5e9; color:white;">🔄 Recapture</button>
+              <button type="button" class="btn" id="rxBtnRemovePhoto" style="flex:1; background:#ef4444; color:white;">🗑️ Remove</button>
+            </div>
+          </div>
+
+          <div id="rxFilePreview" class="file-preview" style="display:none;"></div>
+
+          <div style="margin-bottom:16px; padding:12px; background:var(--slate-50); border:1px solid var(--border); border-radius:var(--radius-sm);">
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+              <input type="checkbox" id="rxPlaceOrderCheck" name="placeOrder" style="width:auto; margin-top:2px;" />
+              <span id="rxPlaceOrderLabel" style="font-size:0.85rem; font-weight:600; color:var(--slate-900);">Place an order from this prescription without selecting medicines.</span>
+            </label>
+            <div id="rxDeliveryFields" style="display:none; margin-top:12px; border-top:1px solid var(--border-light); padding-top:12px;">
+              <textarea id="rxDeliveryAddress" name="deliveryAddress" placeholder="Delivery Address" rows="2" style="margin-bottom:10px;"></textarea>
+              <select id="rxDeliveryArea" name="deliveryArea" style="width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:0.88rem; outline:none; background:white;">
+                <optgroup label="Cuddalore City (Free Delivery)">
+                  <option value="Thirupapuliyur">Thirupapuliyur</option>
+                  <option value="Manjakuppam">Manjakuppam</option>
+                  <option value="Semmandalam">Semmandalam</option>
+                  <option value="Pudupalayam">Pudupalayam</option>
+                  <option value="Vandipalayam">Vandipalayam</option>
+                  <option value="Chavadi">Chavadi</option>
+                </optgroup>
+                <optgroup label="Outside Cuddalore">
+                  <option value="Other">Other Area</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="rxSubmitBtn">Submit Prescription</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── ORDERS PAGE ── -->
+    <div id="page-orders" class="page">
+      <div class="page-title-bar"><h2>My Orders</h2></div>
+      <div id="ordersList" class="orders-list"></div>
+      <div class="empty-state" id="ordersEmpty" style="display:none;">
+        <span class="empty-icon">📦</span>
+        <p>No orders yet</p>
+        <button class="btn btn-primary" data-nav="search">Start Shopping</button>
+      </div>
+    </div>
+
+    <!-- ── ACCOUNT PAGE ── -->
+    <div id="page-account" class="page">
+      <div class="page-title-bar"><h2>My Account</h2></div>
+      <div id="accountLoggedOut" class="account-section">
+        <div class="login-card">
+          <div class="login-illustration">👤</div>
+          <h3>Welcome to Raghavendra Medicals</h3>
+          <p class="muted">Login with your phone number to place orders</p>
+          <form id="loginForm">
+            <input type="tel" name="phone" placeholder="Phone Number" required maxlength="10" />
+            <input type="text" name="name" placeholder="Your Name" />
+            <input type="text" name="address" placeholder="Delivery Address" />
+            <div class="otp-row">
+              <input type="text" name="otp" placeholder="Enter OTP" required maxlength="6" />
+              <button type="button" class="btn btn-outline" id="sendOtpBtn">Send OTP</button>
+            </div>
+            <p class="muted demo-hint">Demo: Use OTP <strong>123456</strong></p>
+            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+          </form>
+        </div>
+      </div>
+      <div id="accountLoggedIn" class="account-section" style="display:none;">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">G</div>
+          <div class="profile-info">
+            <h3 id="profileName">Guest Customer</h3>
+            <p id="profilePhone" class="muted">+91 XXXXXXXXXX</p>
+          </div>
+        </div>
+        <div class="account-menu">
+          <button class="account-menu-item" data-nav="orders">📦 My Orders</button>
+          <button class="account-menu-item" data-nav="prescription">📋 My Prescriptions</button>
+          <button class="account-menu-item" id="logoutBtn">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ BOTTOM NAV ═══ -->
+  <nav id="bottomNav">
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" data-nav="search">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">Browse</span>
+    </button>
+    <button class="nav-item" data-nav="cart">
+      <span class="nav-icon">🛒</span>
+      <span class="nav-label">Cart</span>
+      <span class="nav-badge" id="navCartBadge" style="display:none;">0</span>
+    </button>
+    <button class="nav-item" data-nav="prescription">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Prescription</span>
+    </button>
+    <button class="nav-item" data-nav="account">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Account</span>
+    </button>
+  </nav>
+
+  <!-- ═══ TOAST NOTIFICATION ═══ -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

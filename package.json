@@ -1,0 +1,23 @@
+{
+  "name": "raghavendra-medicals-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workspace with separate API and admin web services",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "clean:ports": "node scripts/cleanPorts.js",
+    "dev": "npm run clean:ports && concurrently \"npm run dev -w services/api\" \"npm run dev -w services/admin-web\" \"npm run dev -w services/customer-web\"",
+    "start": "npm run clean:ports && npm run dev",
+    "start:api": "npm run dev -w services/api",
+    "start:admin": "npm run dev -w services/admin-web",
+    "start:customer": "npm run dev -w services/customer-web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "dependencies": {
+    "google-img-scrap": "^1.1.8"
+  }
+}
